@@ -18,15 +18,17 @@
 
 ## Стек
 
-HTML5 · CSS3 (змінні CSS, без фреймворків) · JavaScript (ES5+, без бібліотек) · JSON (`data/data.json`)
+HTML5 · CSS3 (змінні CSS, без фреймворків) · JavaScript (ES5+, без бібліотек) · JSON (`data.json`)
 
 ## Структура
 
+Усі файли лежать в одній папці (корінь репозиторію):
+
 ```
-index.html        сторінка
-css/style.css     стилі та теми
-js/app.js         логіка: завантаження JSON, фільтри, прогрес, тема
-data/data.json    дані чекліста
+index.html   сторінка
+style.css    стилі та теми
+app.js       логіка
+data.json    дані чекліста
 ```
 
 ## Запуск локально
@@ -47,7 +49,7 @@ python -m http.server 8000
 
 ## Додати або змінити крок
 
-Відредагуйте `data/data.json`. Поля кроку: `id` (унікальний), `category` (id з `categories`), `title`, `description`, `difficulty` (`easy` / `medium` / `hard`), `minutes`, `details` (список пунктів).
+Відредагуйте `data.json`. Поля кроку: `id` (унікальний), `category` (id з `categories`), `title`, `description`, `difficulty` (`easy` / `medium` / `hard`), `minutes`, `details` (список пунктів).
 
 ## Ліцензія
 

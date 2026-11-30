@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  var DATA_URL = 'data/data.json';
+  var DATA_URL = 'data.json';
   var STORAGE_KEY = 'pcChecklist.done';
   var DIFFICULTY = { easy: 'Легко', medium: 'Середньо', hard: 'Складно' };
   var DIFF_RANK = { easy: 1, medium: 2, hard: 3 };
