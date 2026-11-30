@@ -3,16 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Чекліст налаштування та оптимізації ПК: BIOS, драйвери, Windows, температури та безпека.">
+  <meta name="description" content="Чекліст налаштування й оптимізації ПК: BIOS, драйвери, Windows, температури та безпека.">
   <title>PC Setup &amp; Tuning Checklist</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ctext y='20' font-size='20'%3E%E2%9C%85%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff4d8d'/%3E%3Cpath d='M9 16.5l5 5 9-10' fill='none' stroke='%23140610' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="style.css">
   <script>
     (function () {
       var t = null;
       try { t = localStorage.getItem('theme'); } catch (e) {}
       if (t !== 'dark' && t !== 'light') {
-        t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
       }
       document.documentElement.setAttribute('data-theme', t);
     })();
@@ -23,100 +26,162 @@
 
   <header class="nav" id="nav">
     <div class="wrap nav-row">
-      <a class="brand" href="#top"><span aria-hidden="true">✅</span> PC Checklist</a>
-      <button id="menu-btn" class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Відкрити меню">☰</button>
+      <a class="brand" href="#top" aria-label="PC Checklist, на початок">
+        <span class="logo" aria-hidden="true"></span>
+        <span>PC<b>Checklist</b></span>
+      </a>
       <nav id="menu" class="menu" aria-label="Навігація">
-        <a href="#progress">Прогрес</a>
-        <a href="#filters">Фільтри</a>
-        <a href="#list">Кроки</a>
-        <button id="theme-toggle" class="btn btn-sm" type="button" aria-pressed="false">
-          <span id="theme-icon" aria-hidden="true">🌙</span>
-          <span id="theme-label">Темна тема</span>
-        </button>
+        <a href="#how">Як це працює</a>
+        <a href="#cats">Категорії</a>
+        <a href="#list-section">Чекліст</a>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-pressed="false" aria-label="Перемкнути тему"><span id="theme-icon"></span></button>
       </nav>
+      <button id="menu-btn" class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Відкрити меню"></button>
     </div>
+    <div class="nav-line" aria-hidden="true"><i id="nav-fill"></i></div>
   </header>
 
   <section class="hero" id="top">
-    <div class="wrap hero-inner">
-      <p class="eyebrow">BIOS · Драйвери · Windows · Температури</p>
-      <h1>PC Setup &amp; Tuning <span class="grad">Checklist</span></h1>
-      <p class="lead">Покроковий чекліст налаштування й оптимізації комп’ютера. Позначай виконане, стеж за прогресом, нічого не пропусти.</p>
-      <div class="hero-actions">
-        <a class="btn btn-lg" href="#list" id="start">Почати ▸</a>
-        <button class="btn btn-lg btn-ghost" type="button" id="next-step">🎯 Наступний крок</button>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="pill"><span class="dot"></span> Навчальний проєкт 2026 · без реєстрації</p>
+        <h1>Налаштуй свій ПК <span class="mark">правильно</span>, а не навмання</h1>
+        <p class="lead">21 перевірений крок: від BIOS і драйверів до температур та резервних копій. Відмічай зроблене — прогрес лишається в браузері.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="#list-section" id="start"><span data-i="arrow"></span> Почати налаштування</a>
+          <button class="btn btn-ghost btn-lg" type="button" data-action="next"><span data-i="target"></span> Наступний крок</button>
+        </div>
+        <ul class="facts">
+          <li><b id="st-total">0</b><span>кроків</span></li>
+          <li><b id="st-cats">0</b><span>категорій</span></li>
+          <li><b id="st-left">0</b><span>залишилось</span></li>
+        </ul>
       </div>
-      <ul class="stats" aria-label="Статистика">
-        <li><b id="st-total">0</b><span>кроків</span></li>
-        <li><b id="st-done">0</b><span>виконано</span></li>
-        <li><b id="st-left">0</b><span>залишилось часу</span></li>
-      </ul>
+
+      <aside class="build" aria-label="Ваш прогрес">
+        <div class="build-top">
+          <span class="build-title">Ваша збірка</span>
+          <span class="live"><i></i> наживо</span>
+        </div>
+        <div class="ring-row">
+          <div class="ring">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="ring-bg" cx="60" cy="60" r="52"/>
+              <circle class="ring-fg" id="ring-fg" cx="60" cy="60" r="52" transform="rotate(-90 60 60)"/>
+            </svg>
+            <div class="ring-num"><b id="ring-pct">0</b><span>%</span></div>
+          </div>
+          <div class="ring-meta">
+            <p class="label">Рейтинг налаштування</p>
+            <p id="ring-rank" class="rank">Новачок</p>
+            <p id="progress-text" class="small" aria-live="polite">0 з 0 кроків</p>
+          </div>
+        </div>
+        <p class="label">Далі за списком</p>
+        <ol id="hc-next" class="hc-next"></ol>
+        <div id="hc-cats" class="hc-cats"></div>
+      </aside>
     </div>
   </section>
 
-  <main class="wrap">
-    <section class="card progress" id="progress" aria-labelledby="progress-title">
-      <div class="progress-head">
-        <h2 id="progress-title">Ваш прогрес</h2>
-        <p id="progress-text" aria-live="polite">0 з 0 кроків</p>
-      </div>
-      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="progress-title">
-        <div id="bar-fill" class="bar-fill"></div>
-      </div>
-      <div id="cat-progress" class="cat-progress"></div>
-      <div class="toolbar">
-        <button id="export" class="btn btn-sm btn-ghost" type="button">⬇️ Експорт</button>
-        <button id="import" class="btn btn-sm btn-ghost" type="button">⬆️ Імпорт</button>
-        <button id="print" class="btn btn-sm btn-ghost" type="button">🖨️ Друк</button>
-        <button id="reset" class="btn btn-sm btn-ghost btn-danger" type="button">🗑️ Скинути</button>
-        <input id="import-file" type="file" accept="application/json,.json" hidden>
-      </div>
+  <main>
+    <section class="wrap sec reveal" id="how">
+      <p class="eyebrow">Порядок дій</p>
+      <h2>Чотири етапи — і ПК працює як слід</h2>
+      <ol class="steps4">
+        <li><span class="n">01</span><h3>Підготовка</h3><p>Точка відновлення й резервна копія, щоб будь-яку помилку можна було скасувати.</p></li>
+        <li><span class="n">02</span><h3>BIOS / UEFI</h3><p>XMP чи EXPO для пам’яті, Resizable BAR, режим завантаження та вентилятори.</p></li>
+        <li><span class="n">03</span><h3>Драйвери й Windows</h3><p>Чипсет, відеокарта, оновлення, частота монітора й автозавантаження.</p></li>
+        <li><span class="n">04</span><h3>Перевірка</h3><p>Температури, стан накопичувачів і стабільність пам’яті під навантаженням.</p></li>
+      </ol>
     </section>
 
-    <section class="card controls" id="filters" aria-label="Пошук і фільтри">
-      <div class="field grow">
-        <label for="search">Пошук</label>
-        <input id="search" type="search" placeholder="Наприклад: XMP, драйвер, температура" autocomplete="off">
-      </div>
-      <div class="field">
-        <label for="status">Статус</label>
-        <select id="status">
-          <option value="all">Усі</option>
-          <option value="todo">Не виконано</option>
-          <option value="done">Виконано</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="sort">Сортування</label>
-        <select id="sort">
-          <option value="default">За порядком</option>
-          <option value="time-asc">Час: спочатку швидкі</option>
-          <option value="time-desc">Час: спочатку довгі</option>
-          <option value="diff-asc">Складність: легші</option>
-          <option value="diff-desc">Складність: складніші</option>
-        </select>
-      </div>
-      <div class="chips" id="chips" role="group" aria-label="Категорії"></div>
+    <section class="wrap sec reveal" id="cats">
+      <p class="eyebrow">Обери напрям</p>
+      <h2>Категорії</h2>
+      <div id="cat-grid" class="cat-grid"></div>
     </section>
 
-    <div class="list-head">
-      <p id="count" class="count" aria-live="polite"></p>
-      <div class="toolbar">
-        <button id="expand" class="btn btn-sm btn-ghost" type="button">Розгорнути все</button>
-        <button id="collapse" class="btn btn-sm btn-ghost" type="button">Згорнути все</button>
+    <section class="wrap sec" id="list-section">
+      <p class="eyebrow">Чекліст</p>
+      <h2>Усі кроки</h2>
+
+      <div class="layout">
+        <div class="main-col">
+          <div class="filters" id="filters">
+            <div class="search">
+              <span data-i="search"></span>
+              <label class="sr" for="search">Пошук</label>
+              <input id="search" type="search" placeholder="Пошук: XMP, драйвер, температура…" autocomplete="off">
+            </div>
+            <div class="row">
+              <div class="seg" id="mode" role="group" aria-label="Режим">
+                <button type="button" data-mode="all" aria-pressed="true">Усі ПК</button>
+                <button type="button" data-mode="gaming" aria-pressed="false"><span data-i="game"></span> Ігровий</button>
+              </div>
+              <label class="sr" for="status">Статус</label>
+              <select id="status"><option value="all">Усі статуси</option><option value="todo">Не виконано</option><option value="done">Виконано</option></select>
+              <label class="sr" for="sort">Сортування</label>
+              <select id="sort">
+                <option value="default">За порядком</option>
+                <option value="time-asc">Спочатку швидкі</option>
+                <option value="time-desc">Спочатку довгі</option>
+                <option value="diff-asc">Спочатку легші</option>
+                <option value="diff-desc">Спочатку складніші</option>
+              </select>
+            </div>
+            <div class="chips" id="chips" role="group" aria-label="Категорії"></div>
+          </div>
+
+          <div class="list-head">
+            <p id="count" class="count" aria-live="polite"></p>
+            <div class="row">
+              <button id="expand" class="btn btn-ghost btn-sm" type="button">Розгорнути все</button>
+              <button id="collapse" class="btn btn-ghost btn-sm" type="button">Згорнути все</button>
+            </div>
+          </div>
+          <div id="list" class="list" tabindex="-1"></div>
+          <p id="empty" class="empty" hidden>Нічого не знайдено. Змініть пошук або фільтри.</p>
+          <p id="error" class="error" role="alert" hidden></p>
+        </div>
+
+        <aside class="tools card" aria-label="Інструменти">
+          <h3>Ваш прогрес</h3>
+          <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Загальний прогрес"><i id="bar-fill"></i></div>
+          <p id="tools-text" class="small">0 з 0</p>
+          <button class="btn btn-primary btn-block" type="button" data-action="next"><span data-i="target"></span> Наступний крок</button>
+          <div class="tool-grid">
+            <button id="export" class="btn btn-ghost btn-sm" type="button"><span data-i="download"></span> Експорт</button>
+            <button id="import" class="btn btn-ghost btn-sm" type="button"><span data-i="upload"></span> Імпорт</button>
+            <button id="print" class="btn btn-ghost btn-sm" type="button"><span data-i="print"></span> Друк</button>
+            <button id="reset" class="btn btn-ghost btn-sm btn-danger" type="button"><span data-i="trash"></span> Скинути</button>
+          </div>
+          <input id="import-file" type="file" accept="application/json,.json" hidden>
+          <p class="small tip">Порада: перед змінами в BIOS завжди робіть резервну копію.</p>
+        </aside>
       </div>
-    </div>
-    <div id="list" class="list" tabindex="-1"></div>
-    <p id="empty" class="empty" hidden>Нічого не знайдено 🔍 Змініть пошук або фільтри.</p>
-    <p id="error" class="error" role="alert" hidden></p>
+    </section>
   </main>
 
-  <footer class="foot wrap">
-    <p>Навчальний проєкт · PC Setup &amp; Tuning Checklist · Волощук Євген, ІПЗс 24-1</p>
-    <p>Перед змінами в BIOS і системі робіть резервну копію. Автор не відповідає за наслідки.</p>
+  <footer class="foot">
+    <div class="wrap foot-grid">
+      <div>
+        <p class="brand-f"><span class="logo" aria-hidden="true"></span> PC<b>Checklist</b></p>
+        <p class="small">Навчальний проєкт з управління проєктами. Статичний сайт: HTML, CSS, JavaScript, JSON.</p>
+      </div>
+      <div>
+        <p class="label">Автор</p>
+        <p class="small">Волощук Євген<br>ІПЗс 24-1, Університет Короля Данила</p>
+      </div>
+      <div>
+        <p class="label">Увага</p>
+        <p class="small">Автор не відповідає за наслідки змін у BIOS і системі. Дійте обережно.</p>
+      </div>
+    </div>
+    <p class="wrap sheet small">PC Setup &amp; Tuning Checklist · 2026</p>
   </footer>
 
-  <button id="to-top" class="to-top" type="button" aria-label="Нагору" hidden>↑</button>
+  <button id="to-top" class="to-top" type="button" aria-label="Нагору" hidden></button>
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
   <canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
 
