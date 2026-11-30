@@ -154,9 +154,9 @@
     $('st-total').textContent = total;
     $('st-cats').textContent = state.categories.length;
     $('st-left').textContent = fmtMin(left);
+    $('st-left2').textContent = fmtMin(left);
 
     renderNextList();
-    renderHeroCats();
     renderCatGrid();
     renderChips();
 
@@ -175,6 +175,8 @@
       var b = el('button');
       b.type = 'button';
       b.setAttribute('data-cat', s.category);
+      var ci = el('span', 'hi'); ci.innerHTML = icon(category(s.category).icon, 18);
+      b.appendChild(ci);
       b.appendChild(el('span', 't', s.title));
       b.appendChild(el('span', 'm', s.minutes + ' хв'));
       b.addEventListener('click', function () { goToStep(s); });

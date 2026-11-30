@@ -8,7 +8,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff4d8d'/%3E%3Cpath d='M9 16.5l5 5 9-10' fill='none' stroke='%23140610' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="style.css">
   <script>
     (function () {
@@ -24,6 +24,7 @@
 <body>
   <a class="skip" href="#list">Перейти до списку</a>
 
+  <div class="announce">Навчальний проєкт 2026 · Налаштування ПК без реєстрації й без бекенду</div>
   <header class="nav" id="nav">
     <div class="wrap nav-row">
       <a class="brand" href="#top" aria-label="PC Checklist, на початок">
@@ -42,14 +43,19 @@
   </header>
 
   <section class="hero" id="top">
+    <div class="floor" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="pill"><span class="dot"></span> Навчальний проєкт 2026 · без реєстрації</p>
-        <h1>Налаштуй свій ПК <span class="mark">правильно</span>, а не навмання</h1>
-        <p class="lead">21 перевірений крок: від BIOS і драйверів до температур та резервних копій. Відмічай зроблене — прогрес лишається в браузері.</p>
+        <h1>Інтерактивне налаштування ПК крок за кроком</h1>
+        <ul class="feat">
+          <li><span class="fi f1" data-i="check"></span> 21 перевірений крок</li>
+          <li><span class="fi f2" data-i="clock"></span> Облік часу</li>
+          <li><span class="fi f3" data-i="cpu"></span> BIOS і драйвери</li>
+          <li><span class="fi f4" data-i="game"></span> Режим для ігор</li>
+        </ul>
         <div class="hero-actions">
-          <a class="btn btn-primary btn-lg" href="#list-section" id="start"><span data-i="arrow"></span> Почати налаштування</a>
-          <button class="btn btn-ghost btn-lg" type="button" data-action="next"><span data-i="target"></span> Наступний крок</button>
+          <button class="btn btn-dark btn-lg" type="button" data-action="next"><span data-i="target"></span> Наступний крок</button>
+          <a class="btn btn-primary btn-lg" href="#list-section" id="start">Почати <span data-i="arrow"></span></a>
         </div>
         <ul class="facts">
           <li><b id="st-total">0</b><span>кроків</span></li>
@@ -60,10 +66,11 @@
 
       <aside class="build" aria-label="Ваш прогрес">
         <div class="build-top">
-          <span class="build-title">Ваша збірка</span>
-          <span class="live"><i></i> наживо</span>
+          <span class="ok-tag"><span data-i="check"></span> Прогрес <b id="progress-text" aria-live="polite">0 з 0 кроків</b></span>
+          <span class="tot">Залишилось: <b id="st-left2">0</b></span>
         </div>
-        <div class="ring-row">
+        <ol id="hc-next" class="hc-next"></ol>
+        <div class="build-foot">
           <div class="ring">
             <svg viewBox="0 0 120 120" aria-hidden="true">
               <circle class="ring-bg" cx="60" cy="60" r="52"/>
@@ -74,12 +81,8 @@
           <div class="ring-meta">
             <p class="label">Рейтинг налаштування</p>
             <p id="ring-rank" class="rank">Новачок</p>
-            <p id="progress-text" class="small" aria-live="polite">0 з 0 кроків</p>
           </div>
         </div>
-        <p class="label">Далі за списком</p>
-        <ol id="hc-next" class="hc-next"></ol>
-        <div id="hc-cats" class="hc-cats"></div>
       </aside>
     </div>
   </section>
